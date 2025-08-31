@@ -9,7 +9,7 @@ const MovieListContainer = () => {
       Category: Popular, NowPlaying, Trending 
       Each category has multiple movie cards.
     */
-    <div className="bg-black">
+    <div className="bg-black/95">
       <div className="w-full h-full flex flex-col gap-3 py-5">
         <MovieList movies={movies?.nowPlayingMovies} category={"Now Playing"} />
         <MovieList movies={movies?.popularMovies} category={"Popular"} />

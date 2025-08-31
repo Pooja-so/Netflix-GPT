@@ -1,9 +1,15 @@
 import Header from "./Header";
+import { useSelector } from "react-redux";
 import VideoContainer from "./VideoContainer";
 import MovieListContainer from "./MovieListContainer";
+import GPTSearchPage from "./GPTSearchPage";
 import useFetchAllMovies from "../hooks/useFetchAllMovies";
 
 const Browse = () => {
+  const showGPTSearchPage = useSelector(
+    (state) => state.gpt?.showGPTSearchPage
+  );
+
   const { isLoadingAny } = useFetchAllMovies();
   if (isLoadingAny) return <p>Loading all movies..</p>;
 
@@ -12,16 +18,14 @@ const Browse = () => {
   return (
     <div className="h-screen overflow-y-auto scrollbar-hide">
       <Header />
-      {/*  Two sections:
-          1. MainContainer
-            - Video clip palying in the Background
-            - Video info (title)
-          2. Secondary Container
-            - Movie list * n
-              -- movie card * n
-      */}
-      <VideoContainer />
-      <MovieListContainer />
+      {showGPTSearchPage ? (
+        <GPTSearchPage />
+      ) : (
+        <>
+          <VideoContainer />
+          <MovieListContainer />
+        </>
+      )}
     </div>
   );
 };

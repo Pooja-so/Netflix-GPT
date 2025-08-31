@@ -62,12 +62,9 @@ const LoginForm = () => {
     const hasUsernameError = !isSignedIn && usernameValidation;
 
     if (hasEmailOrPasswordError || hasUsernameError) {
-      console.log("Validation failed:", emailPassValidation);
-
       if (hasUsernameError) {
-        console.log("Validation failed:", usernameValidation);
+        return;
       }
-
       return;
     }
 
@@ -80,7 +77,7 @@ const LoginForm = () => {
           email,
           password
         );
-        const user = userCredential.user; // This user only contains uid and email 
+        const user = userCredential.user; // This user only contains uid and email
 
         // Step 2: Update user profile with displayName (username)
         await updateProfile(user, { displayName: username });
@@ -130,13 +127,17 @@ const LoginForm = () => {
   return (
     <div className="relative h-screen w-screen">
       {/* Logo */}
-      <div className="absolute z-10 py-4 w-full flex justify-center bg-black/10 backdrop-blur-xs bg-gradient-to-bl from-black rounded-b-4xl ">
-        <img
-          src="/NetflixLogo.png"
-          alt="Cinemate GPT Logo"
-          height={100}
-          width={100}
-        />
+      <div className="absolute z-10 py-1 px-2 w-full flex bg-white/90">
+        <div className="flex gap-3 ">
+          <img
+            src="/logo.png"
+            alt="Netflix logo"
+            className="self-center h-9 w-9 border p-1 rounded-full bg-white"
+          />
+          <span className="font-bold text-red-600 text-2xl font-sans">
+            Cinemate GPT
+          </span>
+        </div>
       </div>
       {/* Background Image */}
       <div className="absolute inset-0 bg-[url('/BackgroundImage.jpg')] bg-cover bg-center "></div>

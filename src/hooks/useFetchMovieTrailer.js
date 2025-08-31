@@ -35,7 +35,6 @@ const useFetchMovieTrailer = (movieId) => {
         // Store movie trailer in redux
         dispatch(addMovieTrailer(movieTrailer));
       } catch (error) {
-        console.log("Error while fetching Movie Trailer: ", error.message);
         toast.error("Check your internet connection..");
       } finally {
         setIsLoading(false);

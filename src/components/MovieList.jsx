@@ -1,9 +1,7 @@
-import React from "react";
 import MovieCard from "./MovieCard";
 
 const MovieList = ({ movies, category }) => {
   if (!movies) return; // movies will be null during initial rendering
-  console.log("Movies: ", movies);
 
   return (
     movies && (

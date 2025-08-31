@@ -7,10 +7,9 @@ const VideoContainer = () => {
   if (!movies) return; // Early return: as in starting nowPlayingMovies will contain null
 
   const mainMovie = movies[0];
-  // console.log("Main movie information: ", mainMovie);
 
   return (
-    <div className="h-9/10 flex justify-center items-center bg-black/90 relative">
+    <div className="h-9/10 flex justify-center items-center bg-black/90 ">
       <img
         src="Theatre.jpeg"
         alt="Theatre"

@@ -24,7 +24,11 @@
 18. Designed Browse Page Part 1: Video Container
 19. Designed Browse Page Part 2: MovieList Container
     - Refactored custom hook for fetching movie APIS (more modular, increase reusability.)
-    - Found Image CDN URL for movie poster-path 
+    - Found Image CDN URL for movie poster-path
+20. Designed GPT Search Page
+21. Implemented toggling between the Home Page and GPT search page.
+21. Built Multi-language support.
+
 
 ## Features
 1. Landing Page
